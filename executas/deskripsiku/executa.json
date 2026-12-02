@@ -1,9 +1,1 @@
-{
-  "description": "Executa for the deskripsiku Anna App",
-  "executa_type": "tool",
-  "name": "deskripsiku",
-  "slug": "deskripsiku",
-  "tool_id": "tool-margarin-deskripsiku-keu6er34",
-  "type": "python",
-  "version": "0.2.0"
-}
+{"description":"Executa for the deskripsiku Anna App","distribution":{"active":"binary","profiles":{"binary":{"binary_artifacts":{"darwin-x86_64":{"entrypoint":"deskripsiku","format":"tar.gz","path":"dist/deskripsiku-{version}-darwin-x86_64.tar.gz"},"linux-x86_64":{"entrypoint":"deskripsiku","format":"tar.gz","path":"dist/deskripsiku-{version}-linux-x86_64.tar.gz"},"windows-x86_64":{"entrypoint":"deskripsiku.exe","format":"zip","path":"dist/deskripsiku-{version}-windows-x86_64.zip"}},"supports_protocol":true,"type":"binary"},"local":{"supports_protocol":true,"type":"local"}}},"executa_type":"tool","name":"deskripsiku","slug":"deskripsiku","tool_id":"tool-margarin-deskripsiku-keu6er34","type":"python","version":"0.2.0"}
