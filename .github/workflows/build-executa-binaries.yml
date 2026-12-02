@@ -1,8 +1,8 @@
-# Build DeskripsiKu Executa binaries for all platforms (Build on Anna 101 §7).
+# Build DeskripsiKu Executa binaries (Build on Anna 101 §7).
 #
 # Triggers:
 #   - pushing a tag like executa-v0.2.0 (builds and publishes a GitHub
-#     Release with the four platform archives + SHA-256 checksums)
+#     Release with the platform archives + SHA-256 checksums)
 #   - creating a GitHub Release (assets are attached to that release)
 #   - manual workflow_dispatch (assets go to the given or default tag)
 #
@@ -13,6 +13,16 @@
 # in executa.json distribution.profiles.binary.binary_artifacts.
 # Built binaries are NOT committed to git; they are distributed via the
 # GitHub Release and downloaded into executas/deskripsiku/dist/ locally.
+#
+# The release job depends only on the `build` matrix (linux-x86_64,
+# windows-x86_64, darwin-x86_64). The darwin-arm64 build is a separate
+# job that does NOT gate the release: GitHub's macOS arm64 hosted
+# runners repeatedly failed to acquire these jobs on 2 Dec 2026
+# (capacity constraints, jobs cancelled after ~15 min in queue), while
+# the other three platforms build green in about a minute. Per
+# Mantri's ship-today order, the v0.2.0 release ships with the three
+# available platforms; darwin-arm64 is added in a follow-up version
+# when arm64 runner capacity frees up.
 
 name: Build Executa Binaries
 
@@ -40,8 +50,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-26 # Apple Silicon, newer image pool (macos-15 arm64 pool saturated)
-            platform: darwin-arm64
           - os: macos-15-intel # Native Intel pool (separate capacity from arm64)
             platform: darwin-x86_64
             python_arch: x64
@@ -104,6 +112,60 @@ jobs:
           path: |
             executas/deskripsiku/dist/deskripsiku-*.tar.gz
             executas/deskripsiku/dist/deskripsiku-*.zip
+            executas/deskripsiku/dist/deskripsiku-*.sha256
+          if-no-files-found: error
+
+  build-darwin-arm64:
+    name: build darwin-arm64
+    runs-on: macos-26 # Apple Silicon (does not gate the release, see header)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read Executa version
+        id: ver
+        shell: bash
+        run: |
+          V=$(python -c "import json; print(json.load(open('executas/deskripsiku/executa.json'))['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Executa version: $V"
+
+      - name: Install PyInstaller
+        run: python -m pip install pyinstaller
+
+      - name: Build binary (PyInstaller, one file)
+        working-directory: executas/deskripsiku
+        run: python -m PyInstaller --onefile --name deskripsiku --clean --noupx deskripsiku_plugin.py
+
+      - name: Smoke test the binary (describe over stdio)
+        working-directory: executas/deskripsiku
+        shell: bash
+        run: |
+          BIN=dist/deskripsiku
+          if [ -f dist/deskripsiku.exe ]; then BIN=dist/deskripsiku.exe; fi
+          echo '{"jsonrpc":"2.0","method":"describe","id":1}' | "$BIN" | python -c "import sys,json; d=json.load(sys.stdin); assert d['result']['name']=='tool-dev-deskripsiku', d; print('protocol smoke test passed')"
+
+      - name: Package artifact + SHA-256 checksum
+        shell: bash
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+          PLATFORM: darwin-arm64
+        run: |
+          cd executas/deskripsiku/dist
+          ART="deskripsiku-$VERSION-$PLATFORM.tar.gz"
+          tar czf "$ART" deskripsiku
+          python -c "import hashlib; d=open('$ART','rb').read(); open('$ART.sha256','w').write(hashlib.sha256(d).hexdigest()+'  $ART\n')"
+          ls -la
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deskripsiku-darwin-arm64
+          path: |
+            executas/deskripsiku/dist/deskripsiku-*.tar.gz
             executas/deskripsiku/dist/deskripsiku-*.sha256
           if-no-files-found: error
 
