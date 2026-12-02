@@ -1,0 +1,14 @@
+{
+  "category": "productivity",
+  "description": "DeskripsiKu writes ready-to-paste product descriptions in Bahasa Indonesia for Indonesian online sellers. Enter a product name, category, key features or materials, and an optional price, then pick a target channel — Tokopedia, Shopee, TikTok Shop, or WhatsApp — and a tone (formal, casual 'santai', or persuasive). DeskripsiKu returns three description variants (short, medium, and long), a bullet list of selling points, and suggested hashtags, each with a one-tap copy button. The copy is generated with Anna's built-in AI through the app's bundled DeskripsiKu tool, so it adapts its style to each marketplace: structured and trustworthy for Tokopedia, energetic for Shopee, punchy for TikTok Shop, and personal for WhatsApp chats. DeskripsiKu is built for Indonesia's millions of micro and small online sellers — warung owners, home bakers, fashion resellers, craft makers — who sell great products but lose buyers to empty or messy listing text. No copywriting skill, prompt engineering, or external AI account needed: fill the form, tap generate, paste into your listing. The app collects no personal data beyond the product details you type in; see the privacy policy for details.",
+  "homepage_url": "https://github.com/margarinx2000/deskripsiku",
+  "name": "DeskripsiKu",
+  "privacy_url": "https://margarinx2000.github.io/deskripsiku/privacy-policy.html",
+  "slug": "deskripsiku",
+  "tagline": "Product descriptions in Bahasa Indonesia for Tokopedia, Shopee, TikTok Shop & WhatsApp sellers.",
+  "bundled_executas": {
+    "deskripsiku": {
+      "path": "./executas/deskripsiku"
+    }
+  }
+}

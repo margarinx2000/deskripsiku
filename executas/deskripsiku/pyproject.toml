@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-dev-deskripsiku"
+version = "0.2.0"
+description = "Executa for the deskripsiku Anna App"
+requires-python = ">=3.10"
+
+[project.scripts]
+"tool-dev-deskripsiku" = "deskripsiku_plugin:main"
+
+[tool.setuptools]
+py-modules = ["deskripsiku_plugin"]

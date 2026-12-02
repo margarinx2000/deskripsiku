@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeskripsiKu</title>
+    <style>
+      :root {
+        --indigo: #3730a3;
+        --indigo-dark: #2a2570;
+        --amber: #f59e0b;
+        --bg: #f6f6fb;
+        --card: #ffffff;
+        --text: #1e1b2e;
+        --muted: #6b7280;
+        --border: #e3e1f0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        background: linear-gradient(120deg, var(--indigo-dark), var(--indigo));
+        color: #fff;
+        padding: 18px 22px;
+      }
+      header h1 { margin: 0; font-size: 22px; letter-spacing: 0.2px; }
+      header h1 .spark { color: var(--amber); }
+      header p { margin: 4px 0 0; font-size: 13px; opacity: 0.85; }
+      main { padding: 18px 22px 28px; max-width: 720px; margin: 0 auto; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 16px;
+      }
+      label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
+      label:first-child { margin-top: 0; }
+      input[type="text"], select, textarea {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font: inherit;
+        font-size: 14px;
+        background: #fff;
+      }
+      textarea { resize: vertical; min-height: 74px; }
+      .row { display: flex; gap: 12px; }
+      .row > div { flex: 1; }
+      button.primary {
+        margin-top: 16px;
+        width: 100%;
+        padding: 12px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--amber);
+        color: #231303;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.primary:disabled { opacity: 0.55; cursor: wait; }
+      button.copy {
+        border: 1px solid var(--indigo);
+        color: var(--indigo);
+        background: #fff;
+        border-radius: 7px;
+        padding: 5px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.copy.done { background: var(--indigo); color: #fff; }
+      .variant-head {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-bottom: 6px;
+      }
+      .variant-head h3 { margin: 0; font-size: 14.5px; color: var(--indigo-dark); }
+      .variant-text { white-space: pre-wrap; font-size: 14px; line-height: 1.55; margin: 0; }
+      h2.section { font-size: 15.5px; margin: 20px 0 8px; }
+      ul.points { margin: 6px 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+      .tags { font-size: 13.5px; color: var(--indigo); line-height: 1.7; word-break: break-word; }
+      #status { font-size: 13px; color: var(--muted); min-height: 18px; margin-top: 10px; }
+      #status.error { color: #b91c1c; }
+      .badge {
+        display: inline-block; font-size: 11px; font-weight: 700;
+        padding: 2px 8px; border-radius: 999px; vertical-align: middle;
+      }
+      .badge.ai { background: #e0e7ff; color: var(--indigo-dark); }
+      .badge.template { background: #fef3c7; color: #92400e; }
+      .hidden { display: none; }
+    </style>
+    <script src="./anna-tool-ids.js" defer></script>
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <h1>DeskripsiKu <span class="spark">✦</span></h1>
+      <p>Deskripsi produk siap tempel untuk penjual online Indonesia.</p>
+    </header>
+    <main>
+      <form id="gen-form" class="card">
+        <label for="f-name">Nama produk *</label>
+        <input id="f-name" type="text" placeholder="cth: Kopi Gayo Arabika 200g" required />
+
+        <div class="row">
+          <div>
+            <label for="f-category">Kategori</label>
+            <select id="f-category">
+              <option>Makanan &amp; Minuman</option>
+              <option>Fashion</option>
+              <option>Kecantikan</option>
+              <option>Elektronik</option>
+              <option>Rumah Tangga</option>
+              <option>Kesehatan</option>
+              <option>Olahraga</option>
+              <option>Ibu &amp; Bayi</option>
+              <option>Kerajinan &amp; Hobi</option>
+              <option>Umum</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-price">Harga (opsional)</label>
+            <input id="f-price" type="text" placeholder="cth: Rp85.000" />
+          </div>
+        </div>
+
+        <label for="f-features">Keunggulan / bahan / fitur (satu per baris)</label>
+        <textarea id="f-features" placeholder="cth:&#10;Biji arabika petik merah dari Gayo&#10;Sangrai medium, digiling saat dipesan&#10;Kemasan valve 200g, aroma tetap segar"></textarea>
+
+        <div class="row">
+          <div>
+            <label for="f-marketplace">Target marketplace</label>
+            <select id="f-marketplace">
+              <option>Tokopedia</option>
+              <option>Shopee</option>
+              <option>TikTok Shop</option>
+              <option>WhatsApp</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-tone">Nada penulisan</label>
+            <select id="f-tone">
+              <option value="persuasif">Persuasif</option>
+              <option value="santai">Santai</option>
+              <option value="formal">Formal</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generate-btn" class="primary" type="submit">Buat Deskripsi</button>
+        <div id="status"></div>
+      </form>
+
+      <section id="results" class="hidden">
+        <h2 class="section">Hasil <span id="source-badge" class="badge ai"></span></h2>
+        <div id="variants"></div>
+
+        <div class="card">
+          <div class="variant-head">
+            <h3>Poin Keunggulan</h3>
+            <button class="copy" id="copy-points" type="button">Salin</button>
+          </div>
+          <ul class="points" id="points"></ul>
+        </div>
+
+        <div class="card">
+          <div class="variant-head">
+            <h3>Hashtag</h3>
+            <button class="copy" id="copy-tags" type="button">Salin</button>
+          </div>
+          <p class="tags" id="tags"></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

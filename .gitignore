@@ -1,0 +1,8 @@
+# Anna local state (identity + publish lock) stays local
+.anna/
+# Python build residue
+.venv/
+__pycache__/
+*.spec
+# Built Executa binaries are distributed via GitHub Releases, not git
+executas/*/dist/

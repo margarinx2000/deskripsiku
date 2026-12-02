@@ -1,0 +1,9 @@
+{
+  "description": "Executa for the deskripsiku Anna App",
+  "executa_type": "tool",
+  "name": "deskripsiku",
+  "slug": "deskripsiku",
+  "tool_id": "tool-margarin-deskripsiku-keu6er34",
+  "type": "python",
+  "version": "0.2.0"
+}

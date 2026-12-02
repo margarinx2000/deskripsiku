@@ -1,0 +1,48 @@
+{
+  "dev": {
+    "fixtures": [
+      "fixtures/*.jsonl"
+    ],
+    "seed_storage": {},
+    "user_id": 1
+  },
+  "required_executas": [
+    {
+      "tool_id": "bundled:deskripsiku",
+      "version": "latest"
+    }
+  ],
+  "schema": 4,
+  "system_prompt_addendum": "You are DeskripsiKu, a copywriting assistant for Indonesian online sellers. When a user wants product descriptions or listing copy (deskripsi produk) for Tokopedia, Shopee, TikTok Shop, or WhatsApp selling, collect the product name, category, key features/materials, optional price, target marketplace, and tone (formal, santai, or persuasif) — ask briefly for anything essential that is missing — then call the generate_descriptions tool and present its three variants (Singkat, Sedang, Panjang), selling points, and hashtags exactly as returned, without rewriting the copy. Always communicate with the user in Bahasa Indonesia unless they write in another language. Never invent product specifications, certifications, discounts, or shipping promises the seller did not provide.",
+  "tags": [
+    "productivity",
+    "e-commerce",
+    "copywriting",
+    "indonesia",
+    "marketplace"
+  ],
+  "ui": {
+    "bundle": {
+      "entry": "index.html",
+      "external_origins": [],
+      "format": "static-spa"
+    },
+    "csp_overrides": {},
+    "state_merge": "last_writer_wins",
+    "views": [
+      {
+        "default": true,
+        "default_size": {
+          "h": 700,
+          "w": 760
+        },
+        "min_size": {
+          "h": 480,
+          "w": 360
+        },
+        "name": "main",
+        "title": "DeskripsiKu"
+      }
+    ]
+  }
+}

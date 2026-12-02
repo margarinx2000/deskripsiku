@@ -1,0 +1,16 @@
+anna-app dev
+  manifest          /home/hatch/workspace/anna-aios/app1-deskripsiku/manifest.json
+  bundle            /home/hatch/workspace/anna-aios/app1-deskripsiku/bundle/index.html
+  runtime           uvx anna-app-runtime-local@0.2.0a39
+  browser sdk       npm @anna-ai/app-runtime
+  spawning python bridge…
+  ✓ bridge ready
+  executas          tool-dev-deskripsiku
+  llm bridge        mock (tests/llm-fixture.jsonl)
+  storage backend   legacy (in-memory runtime_state)
+  web backend       local (keyless ddgs + stdlib SSRF fetcher, unbilled)
+  web SSRF guard    fake-IP DNS detected (a proxy answers DNS with 198.18.x.x placeholders) — fetch targets are verified over DNS-over-HTTPS instead; ANNA_APP_RUNTIME_WEB_DOH_URL picks the resolver
+  ✓ dashboard http://localhost:5180/
+  press Ctrl+C to stop
+
+  shutting down…
