@@ -40,10 +40,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14 # Apple Silicon
+          - os: macos-15 # Apple Silicon (macos-14 arm64 config unsupported here)
             platform: darwin-arm64
-          - os: macos-13 # Intel
+          - os: macos-15 # Intel binary via x64 Python under Rosetta (macos-13 retired)
             platform: darwin-x86_64
+            python_arch: x64
           - os: ubuntu-latest
             platform: linux-x86_64
           - os: windows-latest
@@ -54,6 +55,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          architecture: ${{ matrix.python_arch }}
 
       - name: Read Executa version
         id: ver
@@ -64,11 +66,11 @@ jobs:
           echo "Executa version: $V"
 
       - name: Install PyInstaller
-        run: pip install pyinstaller
+        run: python -m pip install pyinstaller
 
       - name: Build binary (PyInstaller, one file)
         working-directory: executas/deskripsiku
-        run: pyinstaller --onefile --name deskripsiku --clean --noupx deskripsiku_plugin.py
+        run: python -m PyInstaller --onefile --name deskripsiku --clean --noupx deskripsiku_plugin.py
 
       - name: Smoke test the binary (describe over stdio)
         working-directory: executas/deskripsiku
