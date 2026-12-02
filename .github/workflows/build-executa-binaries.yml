@@ -42,7 +42,7 @@ jobs:
         include:
           - os: macos-15 # Apple Silicon (macos-14 arm64 config unsupported here)
             platform: darwin-arm64
-          - os: macos-15 # Intel binary via x64 Python under Rosetta (macos-13 retired)
+          - os: macos-15-intel # Native Intel pool (separate capacity from arm64)
             platform: darwin-x86_64
             python_arch: x64
           - os: ubuntu-latest
